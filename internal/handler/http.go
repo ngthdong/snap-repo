@@ -58,11 +58,12 @@ func DownloadHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	w.Header().Set("Content-Type", "application/zip")
-	filename := fmt.Sprintf(
-		"%s-%s.zip",
-		target.Repo,
-		strings.ReplaceAll(strings.Trim(target.Path, "/"), "/", "-"),
-	)
+	var filename string
+    if target.Path == "" {
+        filename = fmt.Sprintf("%s.zip", target.Repo)
+    } else {
+        filename = fmt.Sprintf("%s-%s.zip", target.Repo, strings.ReplaceAll(strings.Trim(target.Path, "/"), "/", "-"))
+    }
 	w.Header().Set(
 		"Content-Disposition",
 		fmt.Sprintf(`attachment; filename="%s"`, filename),
