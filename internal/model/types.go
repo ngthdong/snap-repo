@@ -7,6 +7,10 @@ type GitHubTarget struct {
 	Path   string
 }
 
+type RepoInfo struct {
+	DefaultBranch string `json:"default_branch"`
+}
+
 type GitTreeResponse struct {
 	Tree []GitNode `json:"tree"`
 }

@@ -19,10 +19,6 @@ const (
 	maxWorkers = 10
 )
 
-type RepoInfo struct {
-	DefaultBranch string `json:"default_branch"`
-}
-
 // Parse GitHub URL provided by user
 func ParseGitHubURL(raw string) (model.GitHubTarget, error) {
 	u, err := url.Parse(raw)
@@ -74,7 +70,7 @@ func getDefaultBranch(ctx context.Context, owner, repo string) (string, error) {
 		return "", fmt.Errorf("Can not get repo info (Code: %d)", resp.StatusCode)
 	}
 
-	var info RepoInfo
+	var info model.RepoInfo
 	if err := json.NewDecoder(resp.Body).Decode(&info); err != nil {
 		return "", err
 	}
